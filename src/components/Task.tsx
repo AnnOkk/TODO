@@ -1,4 +1,4 @@
-import {useRef, useState} from "react";
+import {memo, useRef, useState} from "react";
 
 interface Props {
     children: string,
@@ -11,6 +11,8 @@ const Task = ({children, index, remove, edit}: Props) => {
     const [isEditing, setIsEditing] = useState(false);
     const textId = useRef<HTMLTextAreaElement>(null);
 
+
+    console.log(`Task rendered ${children},index: ${index}`);
     const handleClickEdit = () => {
         setIsEditing(true);
     }
@@ -42,4 +44,4 @@ const Task = ({children, index, remove, edit}: Props) => {
     }
 }
 
-export default Task;
+export default memo(Task);
